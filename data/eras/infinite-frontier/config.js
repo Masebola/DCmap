@@ -1,3 +1,4 @@
+import { issue, range } from '../../shared/helpers.js';
 import { STANDARD_ROUTES, resolveStandardRoute } from '../../shared/modern-route-config.js';
 
 export const config = {
@@ -30,6 +31,18 @@ export const config = {
     {test:/Action Comics/,writers:['Phillip Kennedy Johnson']},{test:/Superman: Son of Kal-El/,writers:['Tom Taylor']},{test:/Supergirl: Woman of Tomorrow/,writers:['Tom King']},
     {test:/Wonder Woman|Trial of the Amazons|Nubia/,writers:['Becky Cloonan','Michael W. Conrad']},{test:/The Flash/,writers:['Jeremy Adams']},
     {test:/Dark Crisis/,writers:['Joshua Williamson']},{test:/Flashpoint Beyond/,writers:['Geoff Johns','Jeremy Adams','Tim Sheridan']}
+  ],
+  extraEntries:[
+    {id:'if-gap-batman-101-105',routeId:'bat-family',phaseId:'if-b1',title:'Batman #101–105',year:'2021',writers:['James Tynion IV'],summary:'Tynion’s Batman run continues in the build-up to Fear State.',issues:range('Batman',2016,101,105,2021),priority:'important'},
+    {id:'if-gap-batman-109-111',routeId:'bat-family',phaseId:'if-b2',title:'Batman #109–111',year:'2021',writers:['James Tynion IV'],summary:'More of the Tynion run between the existing ranges.',issues:range('Batman',2016,109,111,2021),priority:'important'},
+    {id:'if-gap-nightwing-81-83',routeId:'bat-family',phaseId:'if-b1',title:'Nightwing #81–83',year:'2021',writers:['Tom Taylor'],summary:'Tom Taylor’s Nightwing continues between the existing ranges.',issues:range('Nightwing',2016,81,83,2021),priority:'recommended'},
+    {id:'if-gap-catwoman-34',routeId:'bat-family',phaseId:'if-b1',title:'Catwoman #34',year:'2021',summary:'One Catwoman issue between the existing ranges.',issues:[issue('Catwoman',2018,34,2021)],priority:'recommended'},
+    {id:'if-gap-harley-6-7',routeId:'bat-family',phaseId:'if-b2',title:'Harley Quinn (2021) #6–7',year:'2021',writers:['Stephanie Phillips'],summary:'Harley’s new series continues between the existing ranges.',issues:range('Harley Quinn',2021,6,7,2021),priority:'recommended'},
+    {id:'if-gap-robin-5-8',routeId:'bat-family',phaseId:'if-b2',title:'Robin (2021) #5–8',year:'2021',writers:['Joshua Williamson'],summary:'Damian’s Robin series continues between the existing ranges.',issues:range('Robin',2021,5,8,2021),priority:'recommended'},
+    {id:'if-gap-gl-7-12',routeId:'green-lantern-corps',phaseId:'if-b2',title:'Green Lantern (2021) #7–12',year:'2021',summary:'The new Green Lantern series continues between the existing ranges.',issues:range('Green Lantern',2021,7,12,2021),priority:'recommended'},
+    {id:'if-gap-jl-70-74',routeId:'universe-spine',phaseId:'if-b3',title:'Justice League (2018) #70–74',year:'2021–2022',summary:'The main Justice League series continues between the existing ranges.',issues:range('Justice League',2018,70,74,2022),priority:'recommended'},
+    {id:'if-gap-superman-authority',routeId:'superman-family',phaseId:'if-b1',title:'Superman and the Authority #1–4',year:'2021',writers:['Grant Morrison'],artists:['Mikel Janín'],summary:'A four-issue Superman story that spins out of Future State, written by Grant Morrison.',issues:range('Superman and the Authority',2021,1,4,2021),priority:'optional'},
+    {id:'if-gap-swamp-thing',routeId:'dark-supernatural',phaseId:'if-b1',title:'The Swamp Thing (2021) #1–16',year:'2021–2022',writers:['Ram V'],artists:['Mike Perkins'],summary:'A 16-issue Swamp Thing series that follows Future State: Swamp Thing. It works as a standalone horror story.',issues:range('The Swamp Thing',2021,1,16,2022),priority:'optional'}
   ],
   events:[
     {id:'infinite-frontier-launch',title:'Infinite Frontier',year:'2021',type:'major-crossover',phaseId:'if-b1',architect:'Joshua Williamson',summary:'The heroes investigate the newly opened Omniverse and Darkseid’s return.',sourceItemIds:['if-1-s1','if-1-s2'],optionalSourceItemIds:['if-1-secret'],routeIds:['universe-spine'],next:'Continue Infinite Frontier #3–6 in the next phase.'},

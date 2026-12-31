@@ -16,7 +16,7 @@ import { renderOutsideRoadmap, setOutsideFilter, resetOutsideFilters } from '../
 import { renderCompletedLibrary } from '../../components/completed-view.js';
 import { renderGreatStories } from '../../components/great-stories-view.js';
 import { renderStats } from '../../components/stats-view.js';
-import { renderSpecialCollections, specialEntry, toggleSpecialInline, setSpecialFilter, resetSpecialFilters, specialReadingView } from '../../components/special-collections-view.js';
+import { renderSpecialCollections, specialEntry, toggleSpecialInline, toggleSpecialVolume, specialVolume, setSpecialFilter, resetSpecialFilters, specialReadingView } from '../../components/special-collections-view.js';
 import { entryDetails, eventDetails, legacyDetails } from '../../components/details-drawer.js';
 
 let currentRoute = { view: 'dashboard' };
@@ -262,7 +262,7 @@ function completionToast(title, ids) {
   toast(`${title} completed and hidden.`, { label:'Undo', onClick:() => store.setIssues(ids, false, title), duration:4500 });
 }
 
-const progressMutationActions = new Set(['toggle-issue','toggle-entry-complete','mark-entry','mark-event','toggle-legacy','save-legacy','set-legacy','toggle-essential','toggle-finale','toggle-special-issue','toggle-special-entry','mark-special-entry']);
+const progressMutationActions = new Set(['toggle-issue','toggle-entry-complete','mark-entry','mark-event','toggle-legacy','save-legacy','set-legacy','toggle-essential','toggle-finale','toggle-special-issue','toggle-special-entry','mark-special-entry','mark-special-volume']);
 
 document.addEventListener('click', event => {
   const target = event.target.closest('[data-action]');
@@ -294,6 +294,12 @@ document.addEventListener('click', event => {
   if (action === 'toggle-special-inline') {
     const snapshot = captureViewportState(target);
     toggleSpecialInline(target.dataset.specialId);
+    renderCurrentMarkup();
+    restoreViewportState(snapshot);
+  }
+  if (action === 'toggle-special-volume') {
+    const snapshot = captureViewportState(target);
+    toggleSpecialVolume(target.dataset.volumeId);
     renderCurrentMarkup();
     restoreViewportState(snapshot);
   }
@@ -371,6 +377,10 @@ document.addEventListener('click', event => {
       store.setIssues(ids, read, item.title);
       if (read && store.value.preferences.autoHideCompleted && specialReadingView()) toast(`${item.title} completed and hidden.`, { label:'Undo', onClick:() => store.setIssues(ids, false, item.title), duration:4500 });
     }
+  }
+  if (action === 'mark-special-volume') {
+    const volume = specialVolume(target.dataset.specialId, target.dataset.volumeId);
+    if (volume) store.setIssues(volume.issues.map(issue => issue.id), target.dataset.mode === 'read', volume.title);
   }
   if (action === 'toggle-essential') store.toggleEssential(target.dataset.essentialId);
   if (action === 'set-theme') { store.setTheme(target.dataset.theme); applyTheme(target.dataset.theme); }

@@ -10,6 +10,7 @@ import { entries as wonderEntries, routeData as wonderRoute } from './routes/won
 import { entries as aquamanEntries, routeData as aquamanRoute } from './routes/aquaman.js';
 import { entries as arrowEntries, routeData as arrowRoute } from './routes/green-arrow.js';
 import { entries as extraEntries, routeData as extraRoute } from './routes/extra-heroes.js';
+import { entries as gapEntries, withGapBlocks } from './routes/gap-fill.js';
 import { DC_UNIVERSE_REBIRTH_1 } from '../../shared/bridge-issues.js';
 
 const entries = [
@@ -22,10 +23,11 @@ const entries = [
   ...wonderEntries,
   ...aquamanEntries,
   ...arrowEntries,
-  ...extraEntries
+  ...extraEntries,
+  ...gapEntries
 ];
 
-const routes = [universeRoute,batRoute,supermanRoute,flashRoute,lanternRoute,titansRoute,wonderRoute,aquamanRoute,arrowRoute,extraRoute];
+const routes = [universeRoute,batRoute,supermanRoute,flashRoute,lanternRoute,titansRoute,wonderRoute,aquamanRoute,arrowRoute,extraRoute].map(withGapBlocks);
 
 export default {
   format:'structured',
