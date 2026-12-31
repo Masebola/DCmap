@@ -37,7 +37,7 @@ export const REBIRTH_PHASES = [
   {
     id:'rb-phase-6', number:6, title:'Dark Nights: Metal', dates:'August 2017–March 2018',
     summary:'The Dark Multiverse invades, the nightmare Batmen emerge and the Source Wall breaks.',
-    routeIds:['universe-spine','bat-family','flash-family','green-lantern-corps','titans-young-heroes','green-arrow-family'],
+    routeIds:['universe-spine','bat-family','superman-family','flash-family','green-lantern-corps','titans-young-heroes','aquaman-atlantis','green-arrow-family','extra-heroes'],
     eventIds:['dark-nights-metal'],
     note:'Metal is the hard endpoint of this era. Do not begin Justice League: No Justice until the event is complete.'
   }

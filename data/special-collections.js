@@ -1,4 +1,7 @@
 import { issue, range, combine } from './shared/helpers.js';
+import { VERTIGO_WORKS } from './publishers/vertigo.js';
+import { IMAGE_WORKS } from './publishers/image.js';
+import { DYNAMITE_WORKS } from './publishers/dynamite.js';
 
 const gn = (title, year) => [issue(title, year, 'GN', year, { kind:'graphic-novel' })];
 const one = (title, year, number = 1, kind = 'special') => [issue(title, year, number, year, { kind })];
@@ -8,7 +11,7 @@ const item = (value) => ({
   priority:'recommended', writers:[], artists:[], partner:'DC', format:'Comic', note:'', ...value
 });
 
-export const SPECIAL_COLLECTIONS = [
+const CORE_SPECIAL_COLLECTIONS = [
   // Classic Elseworlds and alternate-universe landmarks
   item({id:'ew-gotham-by-gaslight',section:'elseworlds',group:'Classic Elseworlds',title:'Batman: Gotham by Gaslight',years:'1989',writers:['Brian Augustyn'],artists:['Mike Mignola'],summary:'Victorian Gotham’s Batman hunts Jack the Ripper in the foundational Elseworlds story.',issues:gn('Batman: Gotham by Gaslight',1989),priority:'core'}),
   item({id:'ew-master-of-future',section:'elseworlds',group:'Classic Elseworlds',title:'Batman: Master of the Future',years:'1991',writers:['Brian Augustyn'],summary:'The Gotham by Gaslight world continues as modern technology threatens the city.',issues:gn('Batman: Master of the Future',1991)}),
@@ -155,11 +158,18 @@ export const SPECIAL_COLLECTIONS = [
   item({id:'col-harley-ivy-betty-veronica',section:'collaborations',group:'DC × Other Publishers',partner:'Archie',title:'Harley & Ivy Meet Betty & Veronica',years:'2017–2018',writers:['Paul Dini','Marc Andreyko'],summary:'Gotham chaos arrives in Riverdale through a body-swapping caper.',issues:series('Harley & Ivy Meet Betty & Veronica',2017,1,6)})
 ];
 
+export const PUBLISHER_SHELVES_AS_OF = '2026-12-29';
+export const PUBLISHER_WORKS = [...VERTIGO_WORKS, ...IMAGE_WORKS, ...DYNAMITE_WORKS];
+export const SPECIAL_COLLECTIONS = [...CORE_SPECIAL_COLLECTIONS, ...PUBLISHER_WORKS];
+
 export const SPECIALS_AS_OF = '2026-06-30';
 
 export const SPECIAL_SECTIONS = [
-  { id:'elseworlds', label:'Elseworlds / Black Label', description:'Alternate worlds, prestige continuities and mature standalone interpretations.' },
-  { id:'collaborations', label:'Collaborations', description:'DC crossing worlds with Marvel and other publishers, franchises and licensed universes.' }
+  { id:'elseworlds', hub:'dc', label:'Elseworlds / Black Label', description:'Alternate worlds, prestige continuities and mature standalone interpretations.' },
+  { id:'collaborations', hub:'dc', label:'Collaborations', description:'DC crossing worlds with Marvel and other publishers, franchises and licensed universes.' },
+  { id:'vertigo', hub:'publishers', label:'Vertigo', description:'DC’s mature-readers imprint: from Sandman and Hellblazer to the 2026 revival.' },
+  { id:'image', hub:'publishers', label:'Image Comics', description:'Creator-owned comics, from the 1990s founders to today’s horror and sci-fi hits.' },
+  { id:'dynamite', hub:'publishers', label:'Dynamite', description:'Pulp heroes, licensed worlds and Garth Ennis’s The Boys.' }
 ];
 
 export function specialIssues() {
