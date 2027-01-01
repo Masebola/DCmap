@@ -70,3 +70,5 @@
 .volume-count{font-size:.7rem;color:var(--text-soft);white-space:nowrap}
 .volume-block .chapter-list{padding:0 10px 10px}
 @media(max-width:520px){.volume-head{grid-template-columns:minmax(0,1fr) auto}.volume-count{display:none}}
+.badge.badge-wildstorm,.badge.badge-idw,.badge.badge-dark-horse,.badge.badge-boom,.badge.badge-power-rangers,.badge.badge-star-wars,.badge.badge-tom-king,.badge.badge-other{background:var(--surface-2);color:var(--text);border-color:var(--border)}
+.badge.badge-star-wars{background:#0f1a2e;color:#f1d98a;border-color:#2a3b5c}.badge.badge-power-rangers{background:color-mix(in srgb,var(--blue) 14%,var(--surface));color:var(--blue)}

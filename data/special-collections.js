@@ -2,6 +2,17 @@ import { issue, range, combine } from './shared/helpers.js';
 import { VERTIGO_WORKS } from './publishers/vertigo.js';
 import { IMAGE_WORKS } from './publishers/image.js';
 import { DYNAMITE_WORKS } from './publishers/dynamite.js';
+import { VERTIGO_MORE } from './publishers/vertigo-more.js';
+import { IMAGE_MORE } from './publishers/image-more.js';
+import { DYNAMITE_MORE } from './publishers/dynamite-more.js';
+import { WILDSTORM_WORKS } from './publishers/wildstorm.js';
+import { IDW_WORKS } from './publishers/idw.js';
+import { DARK_HORSE_WORKS } from './publishers/dark-horse.js';
+import { BOOM_WORKS } from './publishers/boom.js';
+import { POWER_RANGERS_WORKS } from './publishers/power-rangers.js';
+import { STAR_WARS_WORKS } from './publishers/star-wars.js';
+import { TOM_KING_WORKS } from './publishers/tom-king.js';
+import { OTHER_WORKS } from './publishers/other.js';
 
 const gn = (title, year) => [issue(title, year, 'GN', year, { kind:'graphic-novel' })];
 const one = (title, year, number = 1, kind = 'special') => [issue(title, year, number, year, { kind })];
@@ -158,18 +169,35 @@ const CORE_SPECIAL_COLLECTIONS = [
   item({id:'col-harley-ivy-betty-veronica',section:'collaborations',group:'DC × Other Publishers',partner:'Archie',title:'Harley & Ivy Meet Betty & Veronica',years:'2017–2018',writers:['Paul Dini','Marc Andreyko'],summary:'Gotham chaos arrives in Riverdale through a body-swapping caper.',issues:series('Harley & Ivy Meet Betty & Veronica',2017,1,6)})
 ];
 
-export const PUBLISHER_SHELVES_AS_OF = '2026-12-29';
-export const PUBLISHER_WORKS = [...VERTIGO_WORKS, ...IMAGE_WORKS, ...DYNAMITE_WORKS];
+export const PUBLISHER_SHELVES_AS_OF = '2026-12-31';
+export const PUBLISHER_WORKS = [
+  ...VERTIGO_WORKS, ...VERTIGO_MORE, ...IMAGE_WORKS, ...IMAGE_MORE, ...DYNAMITE_WORKS, ...DYNAMITE_MORE,
+  ...WILDSTORM_WORKS, ...IDW_WORKS, ...DARK_HORSE_WORKS, ...BOOM_WORKS, ...POWER_RANGERS_WORKS,
+  ...STAR_WARS_WORKS, ...TOM_KING_WORKS, ...OTHER_WORKS
+];
 export const SPECIAL_COLLECTIONS = [...CORE_SPECIAL_COLLECTIONS, ...PUBLISHER_WORKS];
 
 export const SPECIALS_AS_OF = '2026-06-30';
+
+export const HUBS = {
+  dc:{ eyebrow:'BEYOND MAIN CONTINUITY', title:'Elseworlds & Collaborations' },
+  publishers:{ eyebrow:'INDIE & OTHER PUBLISHERS', title:'Indie & Other Publishers' }
+};
 
 export const SPECIAL_SECTIONS = [
   { id:'elseworlds', hub:'dc', label:'Elseworlds / Black Label', description:'Alternate worlds, prestige continuities and mature standalone interpretations.' },
   { id:'collaborations', hub:'dc', label:'Collaborations', description:'DC crossing worlds with Marvel and other publishers, franchises and licensed universes.' },
   { id:'vertigo', hub:'publishers', label:'Vertigo', description:'DC’s mature-readers imprint: from Sandman and Hellblazer to the 2026 revival.' },
-  { id:'image', hub:'publishers', label:'Image Comics', description:'Creator-owned comics, from the 1990s founders to today’s horror and sci-fi hits.' },
-  { id:'dynamite', hub:'publishers', label:'Dynamite', description:'Pulp heroes, licensed worlds and Garth Ennis’s The Boys.' }
+  { id:'image', hub:'publishers', label:'Image Comics', description:'Creator-owned comics, from the 1990s founders to today’s horror and sci-fi hits, plus Millarworld and the shared universes.' },
+  { id:'dynamite', hub:'publishers', label:'Dynamite', description:'Pulp heroes, licensed worlds and Garth Ennis’s The Boys.' },
+  { id:'wildstorm', hub:'publishers', label:'WildStorm & DC-adjacent', description:'Sleeper, Planetary, Alan Moore’s ABC books, and licensed DC crossovers.' },
+  { id:'idw', hub:'publishers', label:'IDW', description:'Locke & Key, 30 Days of Night, Star Trek, Godzilla, Turtles and Transformers.' },
+  { id:'dark-horse', hub:'publishers', label:'Dark Horse', description:'Hellboy and the Mignolaverse, Sin City, Harrow County and classic licensed omnibuses.' },
+  { id:'boom', hub:'publishers', label:'BOOM! Studios', description:'Klaus, We Only Find Them When They’re Dead, Coda and Lovecraft horror.' },
+  { id:'power-rangers', hub:'publishers', label:'Power Rangers', description:'The BOOM! Studios Power Rangers master reading order, with the interleaved series spelled out.' },
+  { id:'star-wars', hub:'publishers', label:'Star Wars', description:'Marvel’s canon runs in reading order, the High Republic, and the best Dark Horse Legends.' },
+  { id:'tom-king', hub:'publishers', label:'Tom King', description:'Tom King’s other DC work and side stories, beyond the books already on your DC shelves.' },
+  { id:'other', hub:'publishers', label:'Other Indie', description:'Valiant, Oni, Vault, Titan, Mad Cave and standalone graphic novels.' }
 ];
 
 export function specialIssues() {

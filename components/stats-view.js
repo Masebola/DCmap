@@ -3,6 +3,7 @@ import { escapeHtml } from '../assets/js/utils.js';
 import { isOptionalEntry } from '../assets/js/data-model.js';
 import { progressBar } from './shared.js';
 import { specialCollectionStats } from './special-collections-view.js';
+import { SPECIAL_SECTIONS } from '../data/special-collections.js';
 
 function routeIssues(model, route) {
   const main=[]; const optional=[];
@@ -21,7 +22,7 @@ export function renderStats(models = []) {
   const totalMain=issueStats([...allMain.values()]); const totalOptional=issueStats([...allOptional.values()]);
   const elseworlds = specialCollectionStats('elseworlds');
   const collaborations = specialCollectionStats('collaborations');
-  const publisherShelves = [['vertigo','Vertigo','Mature, creator-driven stories'],['image','Image','Creator-owned modern classics'],['dynamite','Dynamite','Pulp, licensed and genre books']].map(([id,label,note])=>({id,label,note,stats:specialCollectionStats(id)}));
+  const publisherShelves = SPECIAL_SECTIONS.filter(section => section.hub === 'publishers').map(section => ({ id:section.id, label:section.label, note:section.description, stats:specialCollectionStats(section.id) }));
   const writerMap=new Map();
   models.forEach(model=>model.entries.forEach(entry=>(entry.writers||[]).forEach(writer=>{
     if(!writerMap.has(writer))writerMap.set(writer,new Map());

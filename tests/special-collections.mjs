@@ -11,7 +11,7 @@ const ids = new Set();
 for (const item of specials.SPECIAL_COLLECTIONS) {
   if (ids.has(item.id)) throw new Error(`Duplicate special collection id: ${item.id}`);
   ids.add(item.id);
-  if (!['elseworlds','collaborations','vertigo','image','dynamite'].includes(item.section)) throw new Error(`Invalid section on ${item.id}`);
+  if (!specials.SPECIAL_SECTIONS.map(entry => entry.id).includes(item.section)) throw new Error(`Invalid section on ${item.id}`);
   if (!item.group || !item.title || !item.years || !item.summary) throw new Error(`Missing metadata on ${item.id}`);
   if (!Array.isArray(item.issues) || !item.issues.length) throw new Error(`No issues on ${item.id}`);
   const issueIds = item.issues.map(issue => issue.id);
@@ -29,9 +29,9 @@ for (const item of specials.PUBLISHER_WORKS) {
     allIssueOwner.set(issue.id, item.id);
   });
 }
-for (const section of ['vertigo','image','dynamite']) {
+for (const section of specials.SPECIAL_SECTIONS.filter(entry => entry.hub === 'publishers').map(entry => entry.id)) {
   const html = view.renderSpecialCollections(section);
-  if (!html.includes('Vertigo, Image & Dynamite')) throw new Error(`${section} shelf hero missing.`);
+  if (!html.includes('Indie & Other Publishers')) throw new Error(`${section} shelf hero missing.`);
 }
 view.setSpecialFilter('search','Sandman');
 const sandman = view.renderSpecialCollections('vertigo');

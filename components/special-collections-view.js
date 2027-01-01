@@ -59,7 +59,7 @@ function issueLabel(item, restarted = new Set()) {
 }
 
 // "Sandman #1–8" style summary for a volume, split wherever the title or numbering changes.
-function volumeRange(volume) {
+function volumeRange(volume, restarted = new Set()) {
   const parts = [];
   (volume.issues || []).forEach(issue => {
     const last = parts[parts.length - 1];
@@ -69,6 +69,8 @@ function volumeRange(volume) {
     parts.push({ series:issue.series, volumeYear:issue.volumeYear, from:issue.issue, to:number, kind:issue.kind, one:issue.issue });
   });
   return parts.map(part => {
+    const name = restarted.has(part.series) ? `${part.series} (${part.volumeYear})` : part.series;
+    part = { ...part, series:name };
     if (part.kind === 'graphic-novel') return `${part.series} (graphic novel)`;
     if (part.kind === 'digital') return `${part.series} (digital)`;
     return part.from === String(part.to) || !Number.isFinite(part.to) ? `${part.series} #${part.one}` : `${part.series} #${part.from}–${part.to}`;
@@ -108,7 +110,7 @@ function specialChecklist(item) {
     const open = openVolumes.has(volume.id);
     return `<section class="volume-block${stats.complete ? ' is-complete' : ''}">
       <div class="volume-head">
-        <button class="volume-toggle" data-action="toggle-special-volume" data-special-id="${escapeHtml(item.id)}" data-volume-id="${escapeHtml(volume.id)}" aria-expanded="${open}"><span class="volume-caret">${open ? '▾' : '▸'}</span><span class="volume-copy"><strong>${escapeHtml(volume.title)}</strong><small>${escapeHtml(volumeRange(volume))}${volume.years ? ` · ${escapeHtml(volume.years)}` : ''}</small></span></button>
+        <button class="volume-toggle" data-action="toggle-special-volume" data-special-id="${escapeHtml(item.id)}" data-volume-id="${escapeHtml(volume.id)}" aria-expanded="${open}"><span class="volume-caret">${open ? '▾' : '▸'}</span><span class="volume-copy"><strong>${escapeHtml(volume.title)}</strong><small>${escapeHtml(volumeRange(volume, restarted))}${volume.years ? ` · ${escapeHtml(volume.years)}` : ''}</small></span></button>
         <span class="volume-count">${stats.read}/${stats.total}</span>
         <button class="secondary-button compact-button" data-action="mark-special-volume" data-special-id="${escapeHtml(item.id)}" data-volume-id="${escapeHtml(volume.id)}" data-mode="${stats.complete ? 'clear' : 'read'}">${stats.complete ? 'Clear' : 'Mark read'}</button>
       </div>
@@ -120,7 +122,7 @@ function specialChecklist(item) {
 function specialCard(item) {
   const stats = issueStats(item.issues || []);
   const isExpanded = expanded.has(item.id);
-  const isPublisher = ['vertigo','image','dynamite'].includes(item.section);
+  const isPublisher = SPECIAL_SECTIONS.find(entry => entry.id === item.section)?.hub === 'publishers';
   const label = isPublisher ? item.partner : item.group === 'DC Black Label' ? 'Black Label' : item.group.includes('Elseworld') ? 'Elseworlds' : item.partner;
   const badgeKind = isPublisher ? item.section : item.group === 'DC Black Label' ? 'black-label' : item.section === 'collaborations' ? 'collaboration' : 'elseworld';
   return `<article class="special-card${stats.complete ? ' is-complete' : ''}" data-special-id="${escapeHtml(item.id)}">
@@ -164,7 +166,7 @@ export function renderSpecialCollections(sectionId = 'elseworlds') {
   const items = source.filter(visible);
   const stats = specialCollectionStats(section.id);
   const completed = source.filter(item => issueStats(item.issues || []).complete).length;
-  return `<section class="page-hero special-hero">${isPublisherHub ? '<span class="eyebrow">OTHER PUBLISHERS</span><h1>Vertigo, Image & Dynamite</h1><p>Track classic and modern books from outside the main DC timeline. Every run is split into volumes, and every issue shows its own title, so restarts and renumbering never blur together.</p>' : '<span class="eyebrow">BEYOND MAIN CONTINUITY</span><h1>Elseworlds & Collaborations</h1><p>Track alternate DC universes, Black Label stories and cross-publisher meetings without changing your main-continuity completion percentage.</p>'}<div class="hero-progress">${progressBar(stats)}<strong>${stats.read}/${stats.total} shelf issues · ${stats.pct}%</strong></div><div class="optional-progress">${completed}/${source.length} books or series completed in this section · Catalog checked through ${escapeHtml(isPublisherHub ? PUBLISHER_SHELVES_AS_OF : SPECIALS_AS_OF)}</div></section>
+  return `<section class="page-hero special-hero">${isPublisherHub ? '<span class="eyebrow">INDIE &amp; OTHER PUBLISHERS</span><h1>Indie & Other Publishers</h1><p>Vertigo, Image, Dynamite, IDW, Dark Horse, BOOM!, Star Wars and more, all in one place. Pick a publisher tab, then read issue by issue or volume by volume. Every issue shows its own series title, so restarts and renumbering never blur together.</p>' : '<span class="eyebrow">BEYOND MAIN CONTINUITY</span><h1>Elseworlds & Collaborations</h1><p>Track alternate DC universes, Black Label stories and cross-publisher meetings without changing your main-continuity completion percentage.</p>'}<div class="hero-progress">${progressBar(stats)}<strong>${stats.read}/${stats.total} shelf issues · ${stats.pct}%</strong></div><div class="optional-progress">${completed}/${source.length} books or series completed in this section · Catalog checked through ${escapeHtml(isPublisherHub ? PUBLISHER_SHELVES_AS_OF : SPECIALS_AS_OF)}</div></section>
   <div class="flow-toolbar special-tabs">${hubSections.map(item => `<a class="filter-chip${item.id === section.id ? ' active' : ''}" href="#/specials/${item.id}">${escapeHtml(item.label)}</a>`).join('')}</div>
   <section class="special-intro panel"><div><span class="eyebrow">${escapeHtml(section.label.toUpperCase())}</span><h2>${escapeHtml(section.description)}</h2></div>${isPublisherHub ? '<p>Books marked "Suggested" were added by Claude as good picks that were not on your list. Titles marked "Ongoing" are tracked up to the last issue verified, so add newer issues as they come out.</p>' : section.id === 'collaborations' ? '<p>Collaborations are divided into DC × Marvel, digital Marvel crossovers and projects with other publishers or licensed worlds.</p>' : '<p>The shelf combines classic Elseworlds, major alternate universes, the revived Elseworlds line and superhero-focused DC Black Label books.</p>'}</section>
   <section class="special-toolbar panel">

@@ -1,9 +1,9 @@
 import { escapeHtml } from '../assets/js/utils.js';
 import { issueStats } from '../assets/js/progress.js';
 import { isOptionalEntry } from '../assets/js/data-model.js';
-import { SPECIAL_COLLECTIONS } from '../data/special-collections.js';
+import { SPECIAL_COLLECTIONS, SPECIAL_SECTIONS } from '../data/special-collections.js';
 
-const SPECIAL_SECTION_LABELS = { elseworlds:'Elseworlds / Black Label', collaborations:'Collaborations', vertigo:'Vertigo', image:'Image', dynamite:'Dynamite' };
+const SPECIAL_SECTION_LABELS = Object.fromEntries(SPECIAL_SECTIONS.map(section => [section.id, section.id === 'elseworlds' ? 'Elseworlds / Black Label' : section.label]));
 
 export function renderCompletedLibrary(models = []) {
   const completed = models.flatMap(model => [...model.entries.values()].filter(entry => issueStats(entry.issues || []).complete).map(entry => ({ model, entry })));
